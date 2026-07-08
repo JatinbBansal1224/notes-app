@@ -1,0 +1,80 @@
+body{
+    background-color:  #c8e0f5;
+}
+header{
+    width: 100px;
+    margin: auto;
+}
+
+.container{
+    background-color: white;
+    width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0px 0px 5px -2px;
+}
+
+#title{
+    /* background-color: antiquewhite; */
+    border: none;
+    padding: 10px;
+    border-bottom:1px solid grey ;
+}
+
+#text{
+    /* background-color: aqua; */
+    border: none;
+    padding: 10px 10px 20px 10px ;
+    border-bottom: 1px solid grey;
+}
+
+#add{
+    background-color: #a1a1a1;
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: none;
+    width: 100px;
+    margin: auto;
+    margin-top: 15px;
+}
+
+.delete{
+    width: 125px;
+    margin: auto;
+}
+
+#delete{
+    background-color: #a1a1a1;
+    padding: 10px 15px;
+    border: none;
+    margin-top: 15px;
+    border-radius: 20px;
+}
+
+.notes{
+    max-width: 800px;
+    /* background-color: red; */
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+}
+
+.title{
+    text-align: center;
+    font-size: larger ;
+    border: none;
+    padding: 10px;
+    border-bottom: 1px solid grey;
+}
+
+.text{
+    padding: 10px;
+    text-align: center;
+}
+
+
+
+
