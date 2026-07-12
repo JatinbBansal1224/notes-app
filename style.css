@@ -1,5 +1,5 @@
 body{
-    background-color:  #c8e0f5;
+    background-color: #F8FAFC;
 }
 header{
     width: 100px;
@@ -18,27 +18,41 @@ header{
 }
 
 #title{
-    /* background-color: antiquewhite; */
-    border: none;
     padding: 10px;
+    border: none;
+    outline: none;
+    box-shadow: none;
     border-bottom:1px solid grey ;
 }
+#title:focus{
+    background-color:#f4f4f4 ;
+}
 
+#text:focus{
+    background-color:#f4f4f4 ;
+}
 #text{
-    /* background-color: aqua; */
-    border: none;
     padding: 10px 10px 20px 10px ;
-    border-bottom: 1px solid grey;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    border-bottom:1px solid grey ;
+    
 }
 
 #add{
-    background-color: #a1a1a1;
+    background-color: #22C55E;
     padding: 5px 10px;
     border-radius: 20px;
     border: none;
     width: 100px;
     margin: auto;
     margin-top: 15px;
+    color: white;
+}
+#add:hover{
+    background-color: #09f961;
+    cursor: pointer;
 }
 
 .delete{
@@ -48,11 +62,17 @@ header{
 } 
 
 #delete{
-    background-color: #a1a1a1;
+    background-color: #ef4444;
     padding: 10px 15px;
     border: none;
     margin-top: 15px;
     border-radius: 20px;
+    color: white;
+}
+
+#delete:hover{
+    background-color: #e71b1b;
+    cursor: pointer;
 }
 
 .notes{
@@ -73,24 +93,29 @@ header{
     width: 85%;
     position: sticky;
     top: 0;
-    background-color:  #c8e0f5;
+    background-color:  #FFFFFF;
+    color: #1F2937;
     /* background-color: red; */
+}
 
+.title:active{
 }
 
 .text{
     padding: 15px;
     justify-content: center;
     /* text-align: center; */
+    color: #6B7280;
 }
 
 .box{
+    box-shadow: 0px 0px 5px -2px;;
     grid-column: span 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     max-height: 300px;
-    border: 1px solid black;
+    border: 1px solid #E5E7EB;
     overflow-x:auto;
 }
 
@@ -100,17 +125,26 @@ header{
     justify-content: center;
     height: 30px;
     width: 95%;
-    background-color: #c8e0f5;
+    background-color: #FFFFFF;
     position:sticky;
     bottom: 0;
 }
 
 .edit, .del{
-    background-color: #a1a1a1;
+    background-color: #10B981;
     margin:10px 0px 10px 10px;
     border: 0;
     border-radius: 30px;
+    color: white;
 }
 
+.del:hover{
+    background-color: #059669;
+    cursor: pointer;
+}
+.edit:hover{
+    background-color: #059669;
+    cursor: pointer;
+}
 
 
