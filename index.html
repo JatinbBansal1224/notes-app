@@ -1,21 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Notes app</title>
-    <link rel="stylesheet" href="style.css">        
-</head>
-<body>
-    <header><h1>NotesApp</h1></header> 
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><h1>NotesApp</h1></header>
     <div class="inputBlock">
-        <input id="title" type="text" placeholder="Enter your title">
-        <input id="text" type="text" placeholder="Enter your Note text...">
-        <button id="add">ADD</button>
+      <input id="title" type="text" placeholder="Enter your title" />
+      <input id="text" type="text" placeholder="Enter your Note text..." />
+      <div class="color-picker">
+        <input type="radio" id="red" value="red" name="background_color" />
+        <label for="red">Red</label><br />
+        <input type="radio" id="blue" value="blue" name="background_color" />
+        <label for="blue">Blue</label><br />
+        <input
+          type="radio"
+          id="green"
+          value="green"
+          name="background_color"
+        />
+        <label for="green">Green</label><br />
+      </div>
+      <button id="add">ADD</button>
     </div>
     <div class="delete"><button id="delete">Delete All Notes</button></div>
     <div id="container" class="notes"></div>
     <script src="script.js"></script>
-     
-</body>
+    <img src="" alt="" />
+  </body>
 </html>
