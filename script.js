@@ -11,52 +11,70 @@ function display() {
   const container = document.getElementById("container");
   let notes = JSON.parse(localStorage.getItem("notes"));
   container.innerHTML = notes
-  .map(
-    (m) => `
-      <div class = "box" id=${m.id} style="background-color:#FFFFFF">
-      <div class = "title">${m.title}</div>
-      <div class="text">${m.content}</div>
-      <div class="bottom">
-      <button onclick="edit(${m.id})" class="edit">Edit</button>
-      <button onclick="del(${m.id})" class="del">Delete</button>
+    .map((m) => {
+      let dateTime = m.dateTime.split(",");
+      console.log(dateTime);
+      return `
+    <div class="box bg_color" id="${m.id}">
+      <div class="header">
+      ${dateTime[0].trim()}
+      <div class="edit-del">
+        <img
+          class="edit"
+          src="edit.png"
+          alt="Edit"
+          onclick="edit(${m.id})"
+          height="15px"
+          width="15px"
+        /><img
+          class="del"
+          src="delete.png"
+          alt="Del"
+          onclick="del(${m.id})"
+          height="15px"
+          width="15px"
+        />
       </div>
-      </div>`,
-    )
+    </div>
+    <div class="title">${m.title}</div>
+    <div class="text">${m.content}</div>
+    <div class="bottom">
+      <div class="time">${dateTime[1].trim()}</div>
+    </div>
+  </div>`;
+    })
     .join("");
+}
+display();
+function validateTitle() {
+  let title = head.value.trim();
+  if (title.length < 2) {
+    return false;
+  } else {
+    return true;
   }
-  display();
-  function validateTitle(){
-    let title = head.value.trim();
-    if(title.length < 2){
-      return false;
-    }
-    else{
-      return true;
-    }
+}
+function validateText() {
+  let text = not.value.trim();
+  if (text.length < 2) {
+    return false;
+  } else {
+    return true;
   }
-  function validateText(){
-    let text = head.value.trim();
-    if(text.length < 2){
-      return false;
-    }
-    else{
-      return true;
-    }
-  }
-  function validateInput(){
-    let okTitle = validateTitle();
-    let okText = validateText();
-    return okTitle && okText;
-  }
-  function check() {
-  if(!validateInput()){
+}
+function validateInput() {
+  let okTitle = validateTitle();
+  let okText = validateText();
+  return okTitle && okText;
+}
+function check() {
+  if (!validateInput()) {
     return;
-  }
-  else{adding
+  } else {
+    adding;
     adding();
   }
 }
-
 
 let editId = null;
 function adding() {
@@ -70,27 +88,19 @@ function adding() {
 function save() {
   let title = head.value;
   let content = not.value;
-  // let background = document.querySelector(
-  //   "input[name=background_color]:checked",
-  // );
   let boxId = Number(localStorage.getItem("boxId"));
-  if (content === "" || title === "") {
-    alert("Enter values");
-    return;
-  }
 
   const note = {
     id: ++boxId,
     title: title,
     content: content,
-    // background: background.value,
+    dateTime: (new Date()).toLocaleString(),
   };
   let notes = JSON.parse(localStorage.getItem("notes"));
   notes.push(note);
   localStorage.setItem("notes", JSON.stringify(notes));
   head.value = "";
   not.value = "";
-  // background.checked = false;
   localStorage.setItem("boxId", String(boxId));
   display();
 }
@@ -108,7 +118,6 @@ function edit(id) {
   const asdf = notes.find((m) => m.id === id);
   head.value = asdf.title;
   not.value = asdf.content;
-  // document.getElementById(asdf.background).checked = true;
   editId = id;
   document.getElementById("add").innerHTML = "Update";
 }
@@ -117,15 +126,11 @@ function edited() {
   const cde = notes.find((m) => m.id === editId);
   cde.title = head.value;
   cde.content = not.value;
-  // let background = document.querySelector(
-  // "input[name=background_color]:checked",
-  // );
-  // cde.background = background.value;
+  cde.dateTime = (new Date()).toLocaleString();
   editId = null;
   localStorage.setItem("notes", JSON.stringify(notes));
   head.value = "";
   not.value = "";
-  // background.checked = false;
   document.getElementById("add").innerHTML = "Add";
   display();
 }
