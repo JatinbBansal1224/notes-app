@@ -52,7 +52,7 @@ function display() {
   if(!validateInput()){
     return;
   }
-  else{
+  else{adding
     adding();
   }
 }

@@ -67,7 +67,7 @@ header{
     border: none;
     margin-top: 15px;
     border-radius: 20px;
-    color: white;
+    color: white; 
 }
 
 #delete:hover{
@@ -144,4 +144,14 @@ header{
     cursor: pointer;
 }
 
+@media (min-width: 0px){
+    .box{grid-column: span 4;}
+}
 
+@media (min-width: 768px){
+    .box{grid-column: span 2;}
+}
+
+@media (min-width: 1024px){
+    .box{grid-column: span 1;}
+}
